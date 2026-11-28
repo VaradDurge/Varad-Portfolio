@@ -8,7 +8,8 @@ type BrandId =
   | "growthx"
   | "hermes"
   | "naitive"
-  | "hfarm";
+  | "hfarm"
+  | "altalab";
 
 const sizeClass = "h-[1em] w-[1em] shrink-0 translate-y-[-0.05em]";
 
@@ -234,6 +235,24 @@ export function BrandMark({
             d="M7.2 6.2h2.2v4.3h5.2V6.2h2.2v11.6h-2.2v-4.9H9.4v4.9H7.2V6.2Z"
             fill="#C6E000"
           />
+        </svg>
+      );
+    case "altalab":
+      // AltaLab (AltaIR Capital) star — paths from altair.vc icon-logo-altair.svg
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          className={cls}
+          aria-hidden="true"
+          focusable="false"
+        >
+          {title ? <title>{title}</title> : null}
+          <rect width="24" height="24" rx="4" fill="#0B3B82" />
+          <g transform="translate(-61 4.4) scale(0.78)" fill="#E6EBF2">
+            <path d="m89.2 6.5c.1.2.3.3.5.2l3.3-2.4c.1-.1.1-.3 0-.3l-5.1-3.3c-.1-.1-.3 0-.3.2z" />
+            <path d="m100 .5-16.3 11.6c-.1.1-.1.3.1.3l7.2.3c.1 0 .1.1.2.1l2.5 6.6c.1.2.3.2.4 0l6.2-18.7c0-.2-.2-.3-.3-.2zm-3.9 5.5-2.3 6.9c0 .1-.1.1-.1 0l-.9-2.4s0 0-.1 0l-2.7-.2c-.1 0-.1-.1 0-.1l6-4.2c.1-.1.1 0 .1 0z" />
+            <path d="m103.8 12.1-4.7-3.7c-.2-.1-.4-.1-.5.1l-1.2 3.7c-.1.2.1.4.3.4l6.1-.2c.1 0 .2-.2 0-.3z" />
+          </g>
         </svg>
       );
     default:

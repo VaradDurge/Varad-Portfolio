@@ -150,6 +150,11 @@ export const proofClusters: ProofCluster[] = [
         marks: [{ logo: "16vc", label: "16VC Founder Fellowship" }],
         detail: "Founder Fellow — a few weeks into the program.",
       },
+      {
+        id: "altalab",
+        marks: [{ logo: "altalab", label: "AltaLab by AltaIR Capital" }],
+        detail: "AltaLab — founder program and accelerator by AltaIR Capital.",
+      },
     ],
   },
   {
