@@ -1,7 +1,7 @@
 "use client";
 
 import { AccordionSection } from "@/components/AccordionSection";
-import { installsRounded, useArgusTotal } from "@/lib/argusStats";
+import { installsRounded, useArgusTotal } from "@/lib/liveStats";
 import { about } from "@/lib/content";
 
 export function About() {

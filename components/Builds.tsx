@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { useArgusChart, useArgusTotal } from "@/lib/argusStats";
+import { useArgusChart, useLiveNumber } from "@/lib/liveStats";
 import { AccordionSection } from "@/components/AccordionSection";
 import { builds, type Build, type BuildMetric } from "@/lib/content";
 
 function MetricPill({ metric }: { metric: BuildMetric }) {
-  const total = useArgusTotal();
+  const n = useLiveNumber(metric.live);
   const liveChart = useArgusChart();
-  const label = metric.live && total !== null ? metric.live.label(total) : metric.label;
-  const chartSvg = (metric.live && liveChart) || metric.chartSvg;
+  const label = metric.live && n !== null ? metric.live.label(n) : metric.label;
+  const chartSvg = (metric.liveChart && liveChart) || metric.chartSvg;
   return (
     <>
       <a

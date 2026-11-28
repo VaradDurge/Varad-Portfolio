@@ -52,12 +52,17 @@ export type BuildLink = {
   href: string;
 };
 
+// ARGUS `stats` branch, refreshed daily by ArgusLabs-ai/ARGUS .github/workflows/downloads.yml.
+export const ARGUS_STATS = "https://raw.githubusercontent.com/ArgusLabs-ai/ARGUS/stats";
+export const ARGUS_TOTAL = { url: `${ARGUS_STATS}/downloads.json`, key: "total" };
+
 export type BuildMetric = {
   label: string;
   href: string;
   chartSvg?: string;
-  // Live Argus total (lib/argusStats.ts): label + chart replace the static ones once fetched.
-  live?: { label: (total: number) => string };
+  // Live number (lib/liveStats.ts): a numeric `key` of the JSON at `url`; `label` is the fallback.
+  live?: { url: string; key: string; label: (n: number) => string };
+  liveChart?: boolean; // Argus only: hover chart from the ARGUS stats branch
 };
 
 export type Build = {
@@ -80,7 +85,9 @@ export const builds: Build[] = [
       label: "12k+ installs on PyPI",
       href: "https://pypistats.org/packages/argus-agents",
       chartSvg: argusDownloadsSvg,
+      liveChart: true,
       live: {
+        ...ARGUS_TOTAL,
         label: (total) => `${total.toLocaleString("en-US")} installs on PyPI`,
       },
     },
@@ -97,13 +104,22 @@ export const builds: Build[] = [
     id: "kami",
     name: "Kami",
     status: "Live",
+    metric: {
+      label: "66★ on GitHub",
+      href: "https://github.com/kami-community/kami",
+      live: {
+        url: "https://api.github.com/repos/kami-community/kami",
+        key: "stargazers_count",
+        label: (stars) => `${stars.toLocaleString("en-US")}★ on GitHub`,
+      },
+    },
     year: "2025",
     featured: true,
-    blurb: "AI GTM for early-stage startups. 57★ on GitHub.",
+    blurb: "AI GTM for early-stage startups.",
     stack: ["TypeScript", "React", "Python", "LLMs"],
     links: [
       { label: "Website", href: "https://www.trykami.app" },
-      { label: "GitHub", href: "https://github.com/saranambiar/kami" },
+      { label: "GitHub", href: "https://github.com/kami-community/kami" },
     ],
   },
   {
