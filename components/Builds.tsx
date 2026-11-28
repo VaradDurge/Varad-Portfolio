@@ -1,28 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useArgusChart, useArgusTotal } from "@/lib/argusStats";
 import { AccordionSection } from "@/components/AccordionSection";
 import { builds, type Build, type BuildMetric } from "@/lib/content";
 
-function useLiveLabel(metric: BuildMetric) {
-  const [label, setLabel] = useState(metric.label);
-  const { live } = metric;
-  useEffect(() => {
-    if (!live) return;
-    const ctrl = new AbortController();
-    fetch(live.url, { signal: ctrl.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((d: { total?: unknown }) => {
-        if (typeof d.total === "number") setLabel(live.label(d.total));
-      })
-      .catch(() => {}); // ponytail: keep the static label when the stats file is unreachable
-    return () => ctrl.abort();
-  }, [live]);
-  return label;
-}
-
 function MetricPill({ metric }: { metric: BuildMetric }) {
-  const label = useLiveLabel(metric);
+  const total = useArgusTotal();
+  const liveChart = useArgusChart();
+  const label = metric.live && total !== null ? metric.live.label(total) : metric.label;
+  const chartSvg = (metric.live && liveChart) || metric.chartSvg;
   return (
     <>
       <a
@@ -33,12 +20,12 @@ function MetricPill({ metric }: { metric: BuildMetric }) {
       >
         {label}
       </a>
-      {metric.chartSvg ? (
-        // Chart is a static string from lib/argusDownloads.ts, never user input.
+      {chartSvg ? (
+        // Our own chart: static copy, or the stats-branch SVG vetted by themeChart.
         <div
           aria-hidden
           className="pointer-events-none invisible absolute top-full left-0 z-20 mt-2 w-[min(28rem,calc(100vw-4rem))] origin-top-left translate-y-1 scale-95 rounded-lg border border-border bg-surface p-2 opacity-0 shadow-xl transition duration-200 ease-out peer-hover:visible peer-hover:translate-y-0 peer-hover:scale-100 peer-hover:opacity-100 peer-focus-visible:visible peer-focus-visible:translate-y-0 peer-focus-visible:scale-100 peer-focus-visible:opacity-100"
-          dangerouslySetInnerHTML={{ __html: metric.chartSvg }}
+          dangerouslySetInnerHTML={{ __html: chartSvg }}
         />
       ) : null}
     </>

@@ -27,7 +27,7 @@ export const hero = {
 export const about = {
   paragraphs: [
     "I’m 21, studying Electronics and Computer Engineering at PICT, Pune (Class of 2027). I founded Argus Labs, co-build Kami, and spend time in founder programs and builder rooms around India.",
-    "Argus is forensic observability for AI agent pipelines, with 12k+ installs on PyPI. I care about shipping systems that hold up when agents fail in production, not just demos that look good in a slide deck.",
+    "Argus is forensic observability for AI agent pipelines, with {installs} installs on PyPI. I care about shipping systems that hold up when agents fail in production, not just demos that look good in a slide deck.",
   ],
   links: [
     {
@@ -40,7 +40,7 @@ export const about = {
     },
   ],
   snapshot: [
-    "Building Argus Labs (12k+ PyPI installs).",
+    "Building Argus Labs ({installs} PyPI installs).",
     "Co-building Kami.",
     "16VC Founder Fellow.",
     "In founder rooms across India.",
@@ -56,8 +56,8 @@ export type BuildMetric = {
   label: string;
   href: string;
   chartSvg?: string;
-  // Live count: JSON with a numeric `total`, fetched in the browser; `label` is the fallback.
-  live?: { url: string; label: (total: number) => string };
+  // Live Argus total (lib/argusStats.ts): label + chart replace the static ones once fetched.
+  live?: { label: (total: number) => string };
 };
 
 export type Build = {
@@ -81,7 +81,6 @@ export const builds: Build[] = [
       href: "https://pypistats.org/packages/argus-agents",
       chartSvg: argusDownloadsSvg,
       live: {
-        url: "https://raw.githubusercontent.com/ArgusLabs-ai/ARGUS/stats/downloads.json",
         label: (total) => `${total.toLocaleString("en-US")} installs on PyPI`,
       },
     },
