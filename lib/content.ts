@@ -56,6 +56,8 @@ export type BuildMetric = {
   label: string;
   href: string;
   chartSvg?: string;
+  // Live count: JSON with a numeric `total`, fetched in the browser; `label` is the fallback.
+  live?: { url: string; label: (total: number) => string };
 };
 
 export type Build = {
@@ -78,6 +80,10 @@ export const builds: Build[] = [
       label: "12k+ installs on PyPI",
       href: "https://pypistats.org/packages/argus-agents",
       chartSvg: argusDownloadsSvg,
+      live: {
+        url: "https://raw.githubusercontent.com/ArgusLabs-ai/ARGUS/stats/downloads.json",
+        label: (total) => `${total.toLocaleString("en-US")} installs on PyPI`,
+      },
     },
     year: "2025",
     featured: true,

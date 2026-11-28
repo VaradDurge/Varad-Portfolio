@@ -1,10 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AccordionSection } from "@/components/AccordionSection";
 import { builds, type Build, type BuildMetric } from "@/lib/content";
 
+function useLiveLabel(metric: BuildMetric) {
+  const [label, setLabel] = useState(metric.label);
+  const { live } = metric;
+  useEffect(() => {
+    if (!live) return;
+    const ctrl = new AbortController();
+    fetch(live.url, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d: { total?: unknown }) => {
+        if (typeof d.total === "number") setLabel(live.label(d.total));
+      })
+      .catch(() => {}); // ponytail: keep the static label when the stats file is unreachable
+    return () => ctrl.abort();
+  }, [live]);
+  return label;
+}
+
 function MetricPill({ metric }: { metric: BuildMetric }) {
+  const label = useLiveLabel(metric);
   return (
     <>
       <a
@@ -13,7 +31,7 @@ function MetricPill({ metric }: { metric: BuildMetric }) {
         rel="noopener noreferrer"
         className="peer rounded-full border border-turquoise/50 bg-turquoise/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-turquoise shadow-[0_0_12px_rgb(var(--turquoise)/0.25)] transition-colors hover:bg-turquoise/20"
       >
-        {metric.label}
+        {label}
       </a>
       {metric.chartSvg ? (
         // Chart is a static string from lib/argusDownloads.ts, never user input.
